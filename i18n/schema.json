@@ -4452,6 +4452,39 @@
 						"reminderLeadTimeUnitDaysBefore_other": {
 							"type": "string"
 						},
+						"browserPushTitle": {
+							"type": "string"
+						},
+						"browserPushDescription": {
+							"type": "string"
+						},
+						"browserPushEnable": {
+							"type": "string"
+						},
+						"browserPushDisable": {
+							"type": "string"
+						},
+						"browserPushOn": {
+							"type": "string"
+						},
+						"browserPushUnavailable": {
+							"type": "string"
+						},
+						"browserPushDenied": {
+							"type": "string"
+						},
+						"browserPushUnsupported": {
+							"type": "string"
+						},
+						"browserPushSaved": {
+							"type": "string"
+						},
+						"browserPushRemoved": {
+							"type": "string"
+						},
+						"browserPushError": {
+							"type": "string"
+						},
 						"channelsTitle": {
 							"type": "string"
 						},
@@ -4659,6 +4692,17 @@
 						"eventStatusChangesHint",
 						"eventDueDateRemindersHint",
 						"reminderLeadTimeUnitLabel",
+						"browserPushTitle",
+						"browserPushDescription",
+						"browserPushEnable",
+						"browserPushDisable",
+						"browserPushOn",
+						"browserPushUnavailable",
+						"browserPushDenied",
+						"browserPushUnsupported",
+						"browserPushSaved",
+						"browserPushRemoved",
+						"browserPushError",
 						"channelsTitle",
 						"channelsDescription",
 						"statusOn",

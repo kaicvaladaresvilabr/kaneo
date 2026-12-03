@@ -1061,6 +1061,32 @@ export const notificationTable = pgTable(
   (table) => [index("notification_userId_idx").on(table.userId)],
 );
 
+export const browserPushSubscriptionTable = pgTable(
+  "browser_push_subscription",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => userTable.id, {
+        onDelete: "cascade",
+        onUpdate: "cascade",
+      }),
+    endpoint: text("endpoint").notNull().unique(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    createdAt: timestamp("created_at", { mode: "date" })
+      .default(utcNow)
+      .notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" })
+      .default(utcNow)
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [index("browser_push_subscription_user_id_idx").on(table.userId)],
+);
+
 export const userNotificationPreferenceTable = pgTable(
   "user_notification_preference",
   {

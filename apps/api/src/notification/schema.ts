@@ -9,6 +9,27 @@ export const notificationWorkspaceQuery = z.object({
 
 export const notificationParam = z.object({ id: z.string() });
 
+export const browserPushConfigSchema = z
+  .object({
+    publicKey: z.string().nullable().openapi({
+      description:
+        "VAPID public key for this browser, or null when the operator has not turned browser alerts on.",
+    }),
+  })
+  .openapi("BrowserPushConfig");
+
+export const browserPushSubscriptionBody = z.object({
+  endpoint: z.string().min(1),
+  keys: z.object({
+    p256dh: z.string().min(1),
+    auth: z.string().min(1),
+  }),
+});
+
+export const browserPushEndpointBody = z.object({
+  endpoint: z.string().min(1),
+});
+
 export const createNotificationBody = z.object({
   title: z.string().nullable().optional(),
   message: z.string().nullable().optional().openapi({

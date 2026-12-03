@@ -726,7 +726,18 @@
 			"stopSendingDescription": "此工作区的通知将只显示在 Kaneo 中。",
 			"stopSendingTitle": "停止从 {{workspaceName}} 发送通知？",
 			"workspacesDescription": "选择哪些工作区和项目可以使用你的渠道。",
-			"workspacesTitle": "工作区"
+			"workspacesTitle": "工作区",
+			"browserPushDenied": "This browser is blocking alerts. Allow notifications for Kaneo in the browser settings.",
+			"browserPushDescription": "Shows an alert when a notification arrives in your inbox, even if Kaneo is closed.",
+			"browserPushDisable": "Turn off on this browser",
+			"browserPushEnable": "Allow on this browser",
+			"browserPushError": "Couldn't update browser alerts",
+			"browserPushOn": "On for this browser",
+			"browserPushRemoved": "Browser alerts are off",
+			"browserPushSaved": "Browser alerts are on",
+			"browserPushTitle": "This browser",
+			"browserPushUnavailable": "The instance operator has not turned on browser alerts yet.",
+			"browserPushUnsupported": "This browser cannot show these alerts."
 		},
 		"preferencesPage": {
 			"title": "偏好设置",

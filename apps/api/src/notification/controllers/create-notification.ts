@@ -2,6 +2,7 @@ import { createId } from "@paralleldrive/cuid2";
 import db from "../../database";
 import { notificationTable } from "../../database/schema";
 import { publishEvent } from "../../events";
+import { deliverBrowserPush } from "../browser-push";
 import { deliverNotification } from "../../notification-preferences/delivery";
 
 import { safeOutboundError } from "../../utils/outbound-request";
@@ -86,6 +87,12 @@ export async function dispatchNotification(
   });
   void deliverNotification(notification.id).catch((error) => {
     console.error("Failed to deliver notification", {
+      notificationId: notification.id,
+      error: safeOutboundError(error),
+    });
+  });
+  void deliverBrowserPush(notification.id).catch((error) => {
+    console.error("Failed to send browser push", {
       notificationId: notification.id,
       error: safeOutboundError(error),
     });

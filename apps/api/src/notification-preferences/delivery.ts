@@ -208,6 +208,42 @@ function buildDeliveryContent(
   }
 }
 
+export async function browserPushMessage(
+  notification: {
+    type: string;
+    title: string | null;
+    content: string | null;
+    eventData: unknown;
+    resourceType: string | null;
+    resourceId: string | null;
+  },
+  locale: string | null,
+) {
+  const eventData =
+    notification.eventData &&
+    typeof notification.eventData === "object" &&
+    !Array.isArray(notification.eventData)
+      ? (notification.eventData as Record<string, unknown>)
+      : null;
+  const content = buildDeliveryContent(
+    {
+      type: notification.type,
+      title: notification.title,
+      content: notification.content,
+      eventData,
+    },
+    locale,
+  );
+  const context = await resolveNotificationContext(notification);
+  const clip = (value: string, max: number) =>
+    value.length <= max ? value : `${value.slice(0, max - 1)}…`;
+  return {
+    title: clip(content.title, 120),
+    body: clip(content.body, 240),
+    url: context?.taskUrl ?? `${getClientUrl()}/dashboard`,
+  };
+}
+
 async function resolveNotificationContext(notification: {
   resourceType: string | null;
   resourceId: string | null;

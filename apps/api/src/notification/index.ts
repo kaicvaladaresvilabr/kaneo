@@ -2,12 +2,19 @@ import { eq } from "drizzle-orm";
 import db from "../database";
 import { projectTable, taskTable } from "../database/schema";
 import { subscribeToEvent } from "../events";
+import { requireUserSession } from "../utils/require-user-session";
 import {
   apiRouter,
   createRoute,
   errorResponse,
   jsonResponse,
+  z,
 } from "../openapi";
+import {
+  browserPushPublicKey,
+  deleteBrowserPushSubscription,
+  saveBrowserPushSubscription,
+} from "./browser-push";
 import clearNotifications from "./controllers/clear-notifications";
 import createNotification from "./controllers/create-notification";
 import deleteNotification from "./controllers/delete-notification";
@@ -20,10 +27,79 @@ import {
   notificationSchema,
 } from "./response";
 import {
+  browserPushConfigSchema,
+  browserPushEndpointBody,
+  browserPushSubscriptionBody,
   createNotificationBody,
   notificationParam,
   notificationWorkspaceQuery,
 } from "./schema";
+
+const sessionRequired = errorResponse("A user session is required");
+
+const getBrowserPushRoute = createRoute({
+  method: "get",
+  operationId: "getBrowserPushConfig",
+  path: "/push",
+  tags: ["Notifications"],
+  summary: "Get browser alert setup",
+  description:
+    "Public VAPID key for subscribing this browser. Null when the operator has not set the VAPID environment variables. Requires a user session; API keys are rejected.",
+  middleware: [requireUserSession] as const,
+  responses: {
+    200: jsonResponse("Browser alert setup", browserPushConfigSchema),
+    403: sessionRequired,
+  },
+});
+
+const saveBrowserPushRoute = createRoute({
+  method: "put",
+  operationId: "saveBrowserPushSubscription",
+  path: "/push",
+  tags: ["Notifications"],
+  summary: "Subscribe this browser",
+  description:
+    "Store the push subscription for the current user. The same endpoint is replaced if it already exists. Requires a user session; API keys are rejected.",
+  middleware: [requireUserSession] as const,
+  request: {
+    body: {
+      required: true,
+      content: {
+        "application/json": { schema: browserPushSubscriptionBody },
+      },
+    },
+  },
+  responses: {
+    200: jsonResponse("Subscription saved", z.object({ ok: z.literal(true) })),
+    400: errorResponse("The push subscription is invalid"),
+    403: sessionRequired,
+    503: errorResponse("Browser alerts are not configured"),
+  },
+});
+
+const deleteBrowserPushRoute = createRoute({
+  method: "delete",
+  operationId: "deleteBrowserPushSubscription",
+  path: "/push",
+  tags: ["Notifications"],
+  summary: "Unsubscribe this browser",
+  description:
+    "Remove the push subscription for this browser. Requires a user session; API keys are rejected.",
+  middleware: [requireUserSession] as const,
+  request: {
+    body: {
+      required: true,
+      content: { "application/json": { schema: browserPushEndpointBody } },
+    },
+  },
+  responses: {
+    200: jsonResponse(
+      "Subscription removed",
+      z.object({ ok: z.literal(true) }),
+    ),
+    403: sessionRequired,
+  },
+});
 
 const listNotificationsRoute = createRoute({
   method: "get",
@@ -245,7 +321,21 @@ const notification = apiRouter()
       ),
       200,
     ),
-  );
+  )
+  .openapi(getBrowserPushRoute, async (c) =>
+    c.json({ publicKey: browserPushPublicKey() }, 200),
+  )
+  .openapi(saveBrowserPushRoute, async (c) => {
+    await saveBrowserPushSubscription(c.get("userId"), c.req.valid("json"));
+    return c.json({ ok: true as const }, 200);
+  })
+  .openapi(deleteBrowserPushRoute, async (c) => {
+    await deleteBrowserPushSubscription(
+      c.get("userId"),
+      c.req.valid("json").endpoint,
+    );
+    return c.json({ ok: true as const }, 200);
+  });
 
 subscribeToEvent<{
   taskId: string;

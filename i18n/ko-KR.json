@@ -726,7 +726,18 @@
 			"stopSendingDescription": "이 워크스페이스의 알림은 Kaneo에서만 표시됩니다.",
 			"stopSendingTitle": "{{workspaceName}}에서 전송을 중지할까요?",
 			"workspacesDescription": "채널을 사용할 수 있는 워크스페이스와 프로젝트를 선택하세요.",
-			"workspacesTitle": "워크스페이스"
+			"workspacesTitle": "워크스페이스",
+			"browserPushDenied": "This browser is blocking alerts. Allow notifications for Kaneo in the browser settings.",
+			"browserPushDescription": "Shows an alert when a notification arrives in your inbox, even if Kaneo is closed.",
+			"browserPushDisable": "Turn off on this browser",
+			"browserPushEnable": "Allow on this browser",
+			"browserPushError": "Couldn't update browser alerts",
+			"browserPushOn": "On for this browser",
+			"browserPushRemoved": "Browser alerts are off",
+			"browserPushSaved": "Browser alerts are on",
+			"browserPushTitle": "This browser",
+			"browserPushUnavailable": "The instance operator has not turned on browser alerts yet.",
+			"browserPushUnsupported": "This browser cannot show these alerts."
 		},
 		"preferencesPage": {
 			"title": "환경설정",

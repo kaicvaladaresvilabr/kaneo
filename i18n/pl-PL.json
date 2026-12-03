@@ -1669,7 +1669,18 @@
 			"stopSendingDescription": "Powiadomienia z tego obszaru roboczego będą widoczne tylko w Kaneo.",
 			"stopSendingTitle": "Zatrzymać wysyłanie z {{workspaceName}}?",
 			"workspacesDescription": "Wybierz, które obszary robocze i projekty mogą korzystać z Twoich kanałów.",
-			"workspacesTitle": "Obszary robocze"
+			"workspacesTitle": "Obszary robocze",
+			"browserPushDenied": "This browser is blocking alerts. Allow notifications for Kaneo in the browser settings.",
+			"browserPushDescription": "Shows an alert when a notification arrives in your inbox, even if Kaneo is closed.",
+			"browserPushDisable": "Turn off on this browser",
+			"browserPushEnable": "Allow on this browser",
+			"browserPushError": "Couldn't update browser alerts",
+			"browserPushOn": "On for this browser",
+			"browserPushRemoved": "Browser alerts are off",
+			"browserPushSaved": "Browser alerts are on",
+			"browserPushTitle": "This browser",
+			"browserPushUnavailable": "The instance operator has not turned on browser alerts yet.",
+			"browserPushUnsupported": "This browser cannot show these alerts."
 		},
 		"preferences": "Preferencje",
 		"preferencesPage": {

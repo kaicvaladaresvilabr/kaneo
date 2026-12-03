@@ -734,7 +734,18 @@
 			"stopSendingDescription": "Известувањата од овој работен простор ќе се прикажуваат само во Kaneo.",
 			"stopSendingTitle": "Да се престане со испраќање од {{workspaceName}}?",
 			"workspacesDescription": "Избери кои работни простори и проекти можат да ги користат твоите канали.",
-			"workspacesTitle": "Работни простори"
+			"workspacesTitle": "Работни простори",
+			"browserPushDenied": "This browser is blocking alerts. Allow notifications for Kaneo in the browser settings.",
+			"browserPushDescription": "Shows an alert when a notification arrives in your inbox, even if Kaneo is closed.",
+			"browserPushDisable": "Turn off on this browser",
+			"browserPushEnable": "Allow on this browser",
+			"browserPushError": "Couldn't update browser alerts",
+			"browserPushOn": "On for this browser",
+			"browserPushRemoved": "Browser alerts are off",
+			"browserPushSaved": "Browser alerts are on",
+			"browserPushTitle": "This browser",
+			"browserPushUnavailable": "The instance operator has not turned on browser alerts yet.",
+			"browserPushUnsupported": "This browser cannot show these alerts."
 		},
 		"preferencesPage": {
 			"title": "Преференции",

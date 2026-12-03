@@ -561,6 +561,13 @@
       "when": 1796323143101,
       "tag": "0079_conscious_bruce_banner",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1796326456553,
+      "tag": "0080_square_scream",
+      "breakpoints": true
     }
   ]
 }

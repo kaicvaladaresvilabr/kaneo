@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { SettingsCard } from "@/components/settings/settings-card";
 import { SettingsEmpty } from "@/components/settings/settings-empty";
 import useGetNotificationPreferences from "@/hooks/queries/notification-preferences/use-get-notification-preferences";
+import { BrowserPushSection } from "./browser-push-section";
 import { ChannelsSection } from "./channels/channels-section";
 import { NotifyMeSection } from "./events/notify-me-section";
 import { NotificationSettingsSkeleton } from "./notification-settings-skeleton";
@@ -28,6 +29,7 @@ export function NotificationSettings() {
   return (
     <>
       <NotifyMeSection preferences={preferences} />
+      <BrowserPushSection />
       <ChannelsSection preferences={preferences} />
       <WorkspacesSection preferences={preferences} />
     </>
