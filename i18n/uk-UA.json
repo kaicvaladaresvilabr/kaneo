@@ -2675,7 +2675,9 @@
 				"webhookCreated": "Created webhook",
 				"webhookDeleted": "Deleted webhook",
 				"webhookSecretRotated": "Rotated webhook secret",
-				"webhookUpdated": "Updated webhook"
+				"webhookUpdated": "Updated webhook",
+				"brandLogoChanged": "Changed the company logo",
+				"brandLogoRemoved": "Removed the company logo"
 			},
 			"categories": {
 				"all": "All actions",
@@ -2958,7 +2960,17 @@
 			},
 			"workspaceCreationRestricted": "Only administrators can create workspaces",
 			"workspaces": "Workspaces",
-			"save": "Save"
+			"save": "Save",
+			"brandLogo": "Company logo",
+			"brandLogoChoose": "Choose image",
+			"brandLogoDescription": "Shown above the workspace. Use a dark logo for the light theme and a light logo for the dark theme. If only one is set, it is used for both.",
+			"brandLogoError": "Couldn't save the company logo",
+			"brandLogoRemove": "Remove",
+			"brandLogoRemoved": "Company logo removed",
+			"brandLogoSaved": "Company logo saved",
+			"brandLogoDark": "Dark theme",
+			"brandLogoEmpty": "No logo",
+			"brandLogoLight": "Light theme"
 		},
 		"adminWebhooks": {
 			"actions": "Actions for {{url}}",

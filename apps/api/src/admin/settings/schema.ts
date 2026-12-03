@@ -50,6 +50,14 @@ export const instanceSettingsSchema = z
     instanceName: z.string().nullable().openapi({
       description: "The saved name, or null for the default Kaneo.",
     }),
+    brandLogoLightUrl: z.string().nullable().openapi({
+      description:
+        "Public URL of the company logo for the light theme, or null when none is set.",
+    }),
+    brandLogoDarkUrl: z.string().nullable().openapi({
+      description:
+        "Public URL of the company logo for the dark theme, or null when none is set.",
+    }),
     instanceUrl: z.string().nullable().openapi({
       description: "The web app URL from `KANEO_CLIENT_URL`. Read-only.",
     }),

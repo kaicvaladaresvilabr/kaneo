@@ -2549,7 +2549,9 @@
 				"webhookCreated": "创建了 Webhook",
 				"webhookDeleted": "删除了 Webhook",
 				"webhookSecretRotated": "轮换了 Webhook 密钥",
-				"webhookUpdated": "更新了 Webhook"
+				"webhookUpdated": "更新了 Webhook",
+				"brandLogoChanged": "Changed the company logo",
+				"brandLogoRemoved": "Removed the company logo"
 			},
 			"categories": {
 				"all": "所有操作",
@@ -2814,7 +2816,17 @@
 			},
 			"workspaceCreationRestricted": "仅管理员可创建工作区",
 			"workspaces": "工作区",
-			"save": "保存"
+			"save": "保存",
+			"brandLogo": "Company logo",
+			"brandLogoChoose": "Choose image",
+			"brandLogoDescription": "Shown above the workspace. Use a dark logo for the light theme and a light logo for the dark theme. If only one is set, it is used for both.",
+			"brandLogoError": "Couldn't save the company logo",
+			"brandLogoRemove": "Remove",
+			"brandLogoRemoved": "Company logo removed",
+			"brandLogoSaved": "Company logo saved",
+			"brandLogoDark": "Dark theme",
+			"brandLogoEmpty": "No logo",
+			"brandLogoLight": "Light theme"
 		},
 		"adminWebhooks": {
 			"actions": "{{url}} 的操作",

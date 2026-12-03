@@ -57,6 +57,14 @@ const ACTION_LABEL_KEYS = new Map([
     "settings:adminAuditLog.actions.instanceSettingsUpdated",
   ],
   [
+    "instance.brand_logo_changed",
+    "settings:adminAuditLog.actions.brandLogoChanged",
+  ],
+  [
+    "instance.brand_logo_removed",
+    "settings:adminAuditLog.actions.brandLogoRemoved",
+  ],
+  [
     "instance.plugin_data_purged",
     "settings:adminAuditLog.actions.pluginDataPurged",
   ],

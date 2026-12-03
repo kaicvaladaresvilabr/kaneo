@@ -281,6 +281,18 @@ export const instanceSettingsTable = pgTable("instance_settings", {
     .array()
     .notNull()
     .default(sql`'{}'`),
+  brandLogoLightMimeType: text("brand_logo_light_mime_type"),
+  brandLogoLightSize: integer("brand_logo_light_size"),
+  brandLogoLightData: bytea("brand_logo_light_data"),
+  brandLogoLightUpdatedAt: timestamp("brand_logo_light_updated_at", {
+    mode: "date",
+  }),
+  brandLogoDarkMimeType: text("brand_logo_dark_mime_type"),
+  brandLogoDarkSize: integer("brand_logo_dark_size"),
+  brandLogoDarkData: bytea("brand_logo_dark_data"),
+  brandLogoDarkUpdatedAt: timestamp("brand_logo_dark_updated_at", {
+    mode: "date",
+  }),
   updatedAt: timestamp("updated_at", { mode: "date" })
     .default(utcNow)
     .$onUpdate(() => new Date())

@@ -3871,6 +3871,12 @@
 								"instanceSettingsUpdated": {
 									"type": "string"
 								},
+								"brandLogoChanged": {
+									"type": "string"
+								},
+								"brandLogoRemoved": {
+									"type": "string"
+								},
 								"pluginDataPurged": {
 									"type": "string"
 								},
@@ -3916,6 +3922,8 @@
 								"roleUpdated",
 								"roleDeleted",
 								"instanceSettingsUpdated",
+								"brandLogoChanged",
+								"brandLogoRemoved",
 								"pluginDataPurged",
 								"webhookCreated",
 								"webhookUpdated",
@@ -11978,6 +11986,36 @@
 						"instanceName": {
 							"type": "string"
 						},
+						"brandLogo": {
+							"type": "string"
+						},
+						"brandLogoDescription": {
+							"type": "string"
+						},
+						"brandLogoLight": {
+							"type": "string"
+						},
+						"brandLogoDark": {
+							"type": "string"
+						},
+						"brandLogoEmpty": {
+							"type": "string"
+						},
+						"brandLogoChoose": {
+							"type": "string"
+						},
+						"brandLogoRemove": {
+							"type": "string"
+						},
+						"brandLogoSaved": {
+							"type": "string"
+						},
+						"brandLogoRemoved": {
+							"type": "string"
+						},
+						"brandLogoError": {
+							"type": "string"
+						},
 						"save": {
 							"type": "string"
 						},
@@ -12039,6 +12077,16 @@
 						"loadError",
 						"general",
 						"instanceName",
+						"brandLogo",
+						"brandLogoDescription",
+						"brandLogoLight",
+						"brandLogoDark",
+						"brandLogoEmpty",
+						"brandLogoChoose",
+						"brandLogoRemove",
+						"brandLogoSaved",
+						"brandLogoRemoved",
+						"brandLogoError",
 						"save",
 						"instanceUrl",
 						"instanceUrlMissing",

@@ -6,6 +6,7 @@ import type {
   AdminSettings,
   AdminSettingsChange,
 } from "@/fetchers/admin/settings-types";
+import { BrandLogoRow } from "./brand-logo-row";
 import { InstanceNameRow } from "./instance-name-row";
 
 type GeneralSectionProps = {
@@ -28,6 +29,10 @@ export function GeneralSection({
           value={settings.instanceName}
           pending={pending}
           onSave={(instanceName) => onChange({ instanceName })}
+        />
+        <BrandLogoRow
+          brandLogoLightUrl={settings.brandLogoLightUrl}
+          brandLogoDarkUrl={settings.brandLogoDarkUrl}
         />
         <SettingsRow
           stack

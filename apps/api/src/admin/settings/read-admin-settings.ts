@@ -2,6 +2,7 @@ import { isSmtpConfigured } from "@kaneo/email";
 import { asc } from "drizzle-orm";
 import db from "../../database";
 import { instanceRoleTable } from "../../database/schema";
+import { readBrandLogoUrls } from "../../instance-settings/brand-logo";
 import { readStoredSettings } from "../../instance-settings/read-stored-settings";
 import { resolveInstanceSettings } from "../../instance-settings/resolve-instance-settings";
 import { integrationPlugins } from "../../plugins";
@@ -12,16 +13,19 @@ function instanceUrl() {
 
 /** The settings page: saved values with environment overrides applied. */
 export async function readAdminSettings() {
-  const [stored, roles] = await Promise.all([
+  const [stored, roles, logos] = await Promise.all([
     readStoredSettings(),
     db
       .select({ name: instanceRoleTable.name })
       .from(instanceRoleTable)
       .orderBy(asc(instanceRoleTable.name)),
+    readBrandLogoUrls(),
   ]);
   const effective = resolveInstanceSettings(stored, process.env);
   return {
     instanceName: stored.instanceName,
+    brandLogoLightUrl: logos.light,
+    brandLogoDarkUrl: logos.dark,
     instanceUrl: instanceUrl(),
     registrationEnabled: effective.registrationEnabled,
     passwordRegistrationEnabled: effective.passwordRegistrationEnabled,

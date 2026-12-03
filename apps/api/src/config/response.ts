@@ -7,6 +7,14 @@ export const configSchema = z
     instanceName: z.string().openapi({
       description: "Name shown in page titles and emails. Defaults to Kaneo.",
     }),
+    brandLogoLightUrl: z.string().nullable().openapi({
+      description:
+        "Public URL of the company logo for the light theme, or null when none is set. The query changes whenever that logo is replaced.",
+    }),
+    brandLogoDarkUrl: z.string().nullable().openapi({
+      description:
+        "Public URL of the company logo for the dark theme, or null when none is set. The query changes whenever that logo is replaced.",
+    }),
     disableRegistration: z.boolean(),
     disablePasswordRegistration: z.boolean(),
     disableEmailOtpSignIn: z.boolean(),

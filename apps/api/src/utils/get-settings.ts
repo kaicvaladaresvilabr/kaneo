@@ -31,10 +31,16 @@ function getSettings(
     DEFAULT_STORED_SETTINGS,
     process.env,
   ),
+  brandLogos: { light: string | null; dark: string | null } = {
+    light: null,
+    dark: null,
+  },
 ) {
   return {
     isCloud: isCloud(),
     instanceName: instance.instanceName,
+    brandLogoLightUrl: brandLogos.light,
+    brandLogoDarkUrl: brandLogos.dark,
     disableRegistration: !instance.registrationEnabled,
     disablePasswordRegistration: !instance.passwordRegistrationEnabled,
     disableEmailOtpSignIn: process.env.DISABLE_EMAIL_OTP_SIGN_IN === "true",

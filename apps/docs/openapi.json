@@ -691,6 +691,20 @@
             "type": "string",
             "description": "Name shown in page titles and emails. Defaults to Kaneo."
           },
+          "brandLogoLightUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Public URL of the company logo for the light theme, or null when none is set. The query changes whenever that logo is replaced."
+          },
+          "brandLogoDarkUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Public URL of the company logo for the dark theme, or null when none is set. The query changes whenever that logo is replaced."
+          },
           "disableRegistration": {
             "type": "boolean"
           },
@@ -780,6 +794,8 @@
         "required": [
           "isCloud",
           "instanceName",
+          "brandLogoLightUrl",
+          "brandLogoDarkUrl",
           "disableRegistration",
           "disablePasswordRegistration",
           "disableEmailOtpSignIn",
@@ -6922,6 +6938,20 @@
             ],
             "description": "The saved name, or null for the default Kaneo."
           },
+          "brandLogoLightUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Public URL of the company logo for the light theme, or null when none is set."
+          },
+          "brandLogoDarkUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Public URL of the company logo for the dark theme, or null when none is set."
+          },
           "instanceUrl": {
             "type": [
               "string",
@@ -6993,6 +7023,8 @@
         },
         "required": [
           "instanceName",
+          "brandLogoLightUrl",
+          "brandLogoDarkUrl",
           "instanceUrl",
           "registrationEnabled",
           "passwordRegistrationEnabled",
@@ -8323,6 +8355,69 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Config"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/config/logo/{variant}": {
+      "get": {
+        "operationId": "getBrandLogo",
+        "tags": [
+          "Config"
+        ],
+        "summary": "Get a company logo",
+        "description": "Download the company logo for the light or dark theme. Public, because it is shown above the workspace to everyone who opens the app.",
+        "security": [],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark"
+              ],
+              "description": "light for the light theme, dark for the dark theme."
+            },
+            "required": true,
+            "description": "light for the light theme, dark for the dark theme.",
+            "name": "variant",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The company logo",
+            "content": {
+              "image/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified"
+          },
+          "400": {
+            "description": "The theme must be light or dark",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No company logo is set for that theme",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             }
@@ -30430,6 +30525,163 @@
           },
           "409": {
             "description": "An environment variable locks the setting (code SETTING_LOCKED_BY_ENV)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
+    "/admin/settings/logo/{variant}": {
+      "put": {
+        "operationId": "setInstanceLogo",
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Set a company logo",
+        "description": "Replace the logo shown above the workspace for the light or dark theme. PNG, JPEG, or WebP, up to 512 KB after the client prepares it. Requires the `instance:settings` instance permission; API keys are rejected.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark"
+              ],
+              "description": "light for the light theme, dark for the dark theme."
+            },
+            "required": true,
+            "description": "light for the light theme, dark for the dark theme.",
+            "name": "variant",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "contentType": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "description": "One of image/png, image/jpeg, or image/webp.",
+                    "example": "image/png"
+                  },
+                  "data": {
+                    "type": "string",
+                    "maxLength": 700076,
+                    "description": "Base64 encoded image bytes."
+                  }
+                },
+                "required": [
+                  "contentType",
+                  "data"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The saved settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The image is empty, too large, or not a PNG, JPEG, or WebP",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller lacks the instance permission or used an API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteInstanceLogo",
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Remove a company logo",
+        "description": "Remove the logo shown above the workspace for the light or dark theme. Requires the `instance:settings` instance permission; API keys are rejected.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "dark"
+              ],
+              "description": "light for the light theme, dark for the dark theme."
+            },
+            "required": true,
+            "description": "light for the light theme, dark for the dark theme.",
+            "name": "variant",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The saved settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceSettings"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller lacks the instance permission or used an API key",
             "content": {
               "application/json": {
                 "schema": {
