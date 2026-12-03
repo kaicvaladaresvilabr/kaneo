@@ -156,6 +156,13 @@
 				"statusLoadError": "Não foi possível carregar os status dos projetos."
 			}
 		},
+		"plugins": {
+			"commandFailed": "O comando do plug-in falhou",
+			"failedToLoad": "Não foi possível carregar este plug-in",
+			"openTaskFailed": "Não foi possível abrir a tarefa",
+			"unavailable": "Esta visualização do plug-in não está disponível",
+			"layoutPageTitle": "{{name}} / {{view}}"
+		},
 		"editor": {
 			"link": {
 				"label": "URL do link",
@@ -356,7 +363,7 @@
 					"sent_many": "{{count}} convites enviados",
 					"sent_one": "Convite enviado",
 					"sent_other": "{{count}} convites enviados",
-					"skip": "Pular para agora"
+					"skip": "Pular por enquanto"
 				},
 				"plan": {
 					"continueTrial": "Começar teste gratuito",
@@ -759,7 +766,6 @@
 			"selectViewMode": "Selecione um modo de visualização",
 			"board": "Quadro",
 			"list": "Lista",
-			"gantt": "Gantt",
 			"priorityIcons": "Ícones de prioridade",
 			"priorityIconsDescription": "Como a prioridade das tarefas aparece em cartões, linhas e menus.",
 			"priorityIconsMarks": "Marcas",
@@ -773,7 +779,7 @@
 			"dueDates": "Datas de vencimento",
 			"labels": "Etiquetas",
 			"priority": "Prioridade",
-			"projectBackgrounds": "Backgrounds de projeto",
+			"projectBackgrounds": "Fundos dos projetos",
 			"projectBackgroundsDescription": "Mostrar a imagem que um projeto define atrás do quadro.",
 			"advancedTitle": "Avançado"
 		},
@@ -1071,7 +1077,9 @@
 			"validation": {
 				"nameRequired": "O nome da função é obrigatório",
 				"nameExists": "Já existe uma função com esse nome",
-				"permissionRequired": "Pelo menos uma permissão deve ser selecionada"
+				"permissionRequired": "Pelo menos uma permissão deve ser selecionada",
+				"nameTooLong": "Role name must be 64 characters or fewer",
+				"noCommas": "Role name may not contain commas"
 			},
 			"toast": {
 				"created": "Função criada",
@@ -1194,8 +1202,6 @@
 			"genericWebhookSectionSubtitle": "Envie eventos de tarefas do projeto para qualquer endpoint HTTP como JSON.",
 			"slackSectionTitle": "Integração com Slack",
 			"slackSectionSubtitle": "Envie atualizações de tarefas do projeto para um canal do Slack com um webhook de entrada.",
-			"teamsSectionTitle": "Integração com o Teams",
-			"teamsSectionSubtitle": "Envie atualizações de tarefas do projeto para um canal do Microsoft Teams com um webhook de fluxo.",
 			"telegramSectionTitle": "Integração com Telegram",
 			"telegramSectionSubtitle": "Envie atualizações de tarefas do projeto para um chat ou tópico do Telegram com um bot.",
 			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook.",
@@ -1209,7 +1215,10 @@
 			"connect": "Conectar",
 			"configure": "Configurar",
 			"done": "Concluído",
-			"turnedOffByAdmin": "Turned off by an administrator"
+			"turnedOffByAdmin": "Turned off by an administrator",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status.",
+			"teamsSectionTitle": "Integração com o Teams",
+			"teamsSectionSubtitle": "Envie atualizações de tarefas do projeto para um canal do Microsoft Teams com um webhook de fluxo."
 		},
 		"projectVisibility": {
 			"pageTitle": "Visibilidade do projeto",
@@ -1251,7 +1260,6 @@
 			"toastUpdateError": "Falha ao atualizar coluna",
 			"toastDeleteError": "Falha ao excluir coluna",
 			"pickIconTitle": "Escolher ícone da coluna",
-			"pickColorTitle": "Escolher cor da coluna",
 			"searchIconsPlaceholder": "Buscar ícones...",
 			"markDoneAria": "Marcar {{name}} como coluna de concluído",
 			"newColumnPlaceholder": "Nome da coluna",
@@ -1264,7 +1272,8 @@
 			"deleteTitle": "Excluir “{{name}}”?",
 			"doneHeader": "Concluído",
 			"dragAria": "Reordenar {{name}}",
-			"reorderError": "Falha ao reordenar as colunas"
+			"reorderError": "Falha ao reordenar as colunas",
+			"pickColorTitle": "Escolher cor da coluna"
 		},
 		"githubIntegration": {
 			"toast": {
@@ -1355,60 +1364,6 @@
 			"connect": "Conectar Slack",
 			"update": "Atualizar Slack"
 		},
-		"teamsIntegration": {
-			"validation": {
-				"webhookInvalid": "Digite uma URL de webhook do Teams válida"
-			},
-			"toast": {
-				"saved": "Integração com o Teams salva com sucesso",
-				"saveError": "Falha ao salvar a integração com o Teams",
-				"enabled": "Notificações do Teams ativadas",
-				"disabled": "Notificações do Teams pausadas",
-				"updateError": "Falha ao atualizar a integração com o Teams",
-				"removed": "Integração com o Teams removida com sucesso",
-				"removeError": "Falha ao remover a integração com o Teams"
-			},
-			"webhookPlaceholder": "https://prod-00.westus.logic.azure.com/workflows/...",
-			"webhookHint": "No Teams, crie o fluxo “Enviar alertas de webhook para um canal” e cole a URL HTTP aqui.",
-			"connect": "Conectar Teams",
-			"update": "Atualizar Teams",
-			"card": {
-				"task": "Tarefa",
-				"project": "Projeto",
-				"status": "Status",
-				"priority": "Prioridade",
-				"by": "Por",
-				"openTask": "Abrir tarefa",
-				"unknown": "Desconhecido",
-				"none": "Nenhuma",
-				"deleted": "Excluída",
-				"someone": "alguém",
-				"taskCreatedTitle": "Nova tarefa criada",
-				"taskCreatedBody": "Uma nova tarefa foi adicionada: {{taskTitle}}",
-				"statusChangedTitle": "Status da tarefa alterado",
-				"statusChangedBody": "{{taskTitle}} mudou de {{oldStatus}} para {{newStatus}}.",
-				"priorityChangedTitle": "Prioridade da tarefa alterada",
-				"priorityChangedBody": "{{taskTitle}} mudou de {{oldPriority}} para {{newPriority}}.",
-				"titleChangedTitle": "Título da tarefa alterado",
-				"titleChangedBody": "Tarefa renomeada de {{oldTitle}} para {{newTitle}}.",
-				"descriptionChangedTitle": "Descrição da tarefa alterada",
-				"descriptionChangedBody": "A descrição da tarefa foi atualizada.",
-				"descriptionChangedBodyWithPreview": "A descrição da tarefa foi atualizada: {{preview}}",
-				"commentTitle": "Novo comentário na tarefa",
-				"deletedTitle": "Tarefa excluída",
-				"deletedBody": "{{taskTitle}} foi excluída.",
-				"movedTitle": "Tarefa movida",
-				"movedBody": "Movida de {{fromProject}} para {{toProject}}.",
-				"dueChangedTitle": "Data de vencimento alterada",
-				"dueChangedBody": "A data de vencimento de {{taskTitle}} mudou de {{oldDue}} para {{newDue}}.",
-				"assigneeChangedTitle": "Responsável alterado",
-				"assigneeChangedBody": "{{taskTitle}} foi atribuída a {{assignee}}.",
-				"unassignedTitle": "Tarefa sem responsável",
-				"unassignedBody": "{{taskTitle}} não tem mais responsável.",
-				"dueSoonTitle": "Tarefa vence em breve",
-				"dueSoonBody": "{{taskTitle}} vence em {{leadTime}}."
-			}
-		},
 		"discordIntegration": {
 			"validation": {
 				"webhookInvalid": "Digite uma URL de webhook do Discord válida"
@@ -1475,7 +1430,9 @@
 			"validation": {
 				"botTokenInvalid": "Digite um token de bot do Telegram válido",
 				"chatIdRequired": "O ID do chat é obrigatório",
-				"threadIdInvalid": "Digite um ID de tópico válido"
+				"threadIdInvalid": "Digite um ID de tópico válido",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Integração com o Telegram salva com sucesso",
@@ -1490,6 +1447,9 @@
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
 			"botTokenHint": "Crie um bot com o BotFather e cole o token aqui.",
 			"botTokenHintConfigured": "Token atual: {{token}}",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org",
 			"chatIdLabel": "ID do chat",
 			"chatIdPlaceholder": "-1001234567890 ou @atualizacoes_equipe",
 			"threadIdLabel": "ID do tópico",
@@ -1549,7 +1509,8 @@
 				"pr_opened": "Pull request aberto",
 				"pr_merged": "Pull request mesclado",
 				"issue_opened": "Issue aberta",
-				"issue_closed": "Issue fechada"
+				"issue_closed": "Issue fechada",
+				"issue_reopened": "Issue reaberta"
 			},
 			"connectMore": "Conecte {{providers}} em <link>Integrações</link> para automatizá-los também.",
 			"dontMove": "Não mover",
@@ -1686,9 +1647,9 @@
 					"title": "Desativar esta conta?"
 				},
 				"delete": {
-					"action": "Deletar permanentemente",
-					"description": "Esta ação permanentemente deleta {{name}}, suas sessões, assinaturas e dados associados. Isso não pode ser desfeito.",
-					"title": "Permanente deletar esta conta?"
+					"action": "Excluir permanentemente",
+					"description": "Isso exclui permanentemente {{name}}, suas sessões, seus vínculos com espaços de trabalho e os dados associados. Essa ação não pode ser desfeita.",
+					"title": "Excluir esta conta permanentemente?"
 				},
 				"reactivate": {
 					"action": "Reativar conta",
@@ -1947,7 +1908,7 @@
 			"adminsOnly": "Somente os proprietários e administradores do workspace podem gerenciar o faturamento.",
 			"choose": "Escolher {{plan}}",
 			"choosePlan": {
-				"subtitle": "Mude sempre. Cancele quando quiser.",
+				"subtitle": "Mude de plano a qualquer momento. Cancele quando quiser.",
 				"title": "Escolher um plano"
 			},
 			"currentPlan": {
@@ -2046,6 +2007,43 @@
 				"description": "Pagamento recebido. O plano abaixo será atualizado assim que for confirmado."
 			}
 		},
+		"workspacePlugins": {
+			"empty": {
+				"description": "Os plug-ins são adicionados pelo administrador da instância em kaneo.config.ts. Depois de instalado, o plug-in aparece aqui para que os administradores do espaço de trabalho possam ativá-lo.",
+				"link": "Saiba mais sobre plug-ins",
+				"title": "Nenhum plug-in instalado"
+			},
+			"enable": "Ativar {{name}}",
+			"form": {
+				"none": "Nenhum",
+				"save": "Salvar configurações",
+				"secretCancel": "Cancelar",
+				"secretClear": "Limpar",
+				"secretConfigured": "Configurado",
+				"secretPlaceholder": "Digite um novo valor",
+				"secretReplace": "Substituir",
+				"secretUndo": "Desfazer",
+				"secretWillClear": "Será limpo ao salvar",
+				"selectPlaceholder": "Selecione uma opção"
+			},
+			"loadError": "Não foi possível carregar os plug-ins. Atualize a página para tentar novamente.",
+			"pageTitle": "Configurações de plug-ins",
+			"status": {
+				"failed": "Falha ao carregar",
+				"loaded": "Ativo",
+				"loading": "Carregando"
+			},
+			"subtitle": "Escolha quais plug-ins instalados este espaço de trabalho usa e configure-os.",
+			"title": "Plug-ins",
+			"toast": {
+				"disabled": "{{name}} desativado",
+				"enabled": "{{name}} ativado",
+				"invalid": "Algumas configurações precisam de atenção",
+				"saved": "Configurações do plug-in salvas",
+				"updateError": "Não foi possível atualizar o plug-in"
+			},
+			"builtIn": "Integrado"
+		},
 		"syncRules": {
 			"addLabel": "Adicionar etiqueta",
 			"advancedHint": "Enable Advanced settings in Preferences to edit these rules.",
@@ -2097,7 +2095,7 @@
 			"exportPending": "Exportar tarefas correspondentes",
 			"inactiveHint": "Esta integração está suspensa. Nenhuma tarefa será exportada até que seja reativada.",
 			"loadSavedRules": "Carregar regras salvas",
-			"rulesChanged": "As regras salvas mudaram enquanto você estava editando. Seu rascunho é preservado. Revise as regras atuais acima antes de aplicá-las, ou carregue as regras salvas.",
+			"rulesChanged": "As regras salvas mudaram enquanto você editava. Seu rascunho foi preservado. Revise as regras atuais acima antes de aplicar o rascunho ou carregue as regras salvas.",
 			"allIssues": "Todas as issues",
 			"allTasks": "Todas as tarefas",
 			"edit": "Editar",
@@ -2254,12 +2252,12 @@
 			},
 			"entry": {
 				"createProjectLink": "Importar seus projetos",
-				"createProjectPrompt": "Movendo de Jira, Linear, Trello ou Planer?",
+				"createProjectPrompt": "Migrando do Jira, Linear, Trello ou Plane?",
 				"projectsEmpty": "Importar de outra ferramenta"
 			},
 			"history": {
 				"description": "As importações continuam rodando no servidor se você sair desta página.",
-				"empty": "Nenhuma importação ainda. As importações que você começar a mostrar aqui.",
+				"empty": "Ainda não há importações. As importações que você iniciar aparecerão aqui.",
 				"loadError": "Não foi possível carregar as importações recentes.",
 				"started": "Iniciado {{time}}",
 				"title": "Importações recentes"
@@ -2631,6 +2629,7 @@
 				"roleDeleted": "Deletou um papel",
 				"roleUpdated": "Atualizou um papel",
 				"instanceSettingsUpdated": "Atualizou as configurações da instância",
+				"pluginDataPurged": "Dados do plug-in excluídos",
 				"webhookCreated": "Criou um webhook",
 				"webhookDeleted": "Deletou um webhook",
 				"webhookSecretRotated": "Rotou o segredo do webhook",
@@ -2812,7 +2811,7 @@
 			"archivedWorkspaces": "Arquivados",
 			"configurationWarnings": "Avisos de configuração",
 			"disabledUsers": "Usuários desativados",
-			"loadError": "Não foi possível carregar o overview.",
+			"loadError": "Não foi possível carregar a visão geral.",
 			"noActions": "Nenhuma ação administrativa",
 			"noUsers": "Nenhum usuário",
 			"recentActions": "Ações recentes",
@@ -2898,7 +2897,7 @@
 			"integrations": "Integrações",
 			"loadError": "Não foi possível carregar as configurações da instância.",
 			"lockedByEnv": "Definido por {{name}}",
-			"passwordRegistrationEnabled": "Email e login com senha",
+			"passwordRegistrationEnabled": "Cadastro com e-mail e senha",
 			"registration": "Registro",
 			"registrationEnabled": "Registro aberto",
 			"requireEmailVerification": "Requer verificação de email",
@@ -2941,8 +2940,8 @@
 			"loadError": "Não foi possível carregar os webhooks.",
 			"noDeliveries": "Nenhuma entrega",
 			"pending": "Pendente",
-			"rotate": "Rotear segredo",
-			"rotateTitle": "Rotear segredo?",
+			"rotate": "Substituir segredo",
+			"rotateTitle": "Substituir o segredo de assinatura?",
 			"saveError": "Não foi possível salvar o webhook.",
 			"secretTitle": "Segredo de assinatura — salve agora",
 			"sendTest": "Enviar teste",
@@ -2954,6 +2953,97 @@
 			"title": "Webhooks",
 			"url": "URL",
 			"save": "Salvar"
+		},
+		"tangledIntegration": {
+			"active": "Enable this connection",
+			"baseUrl": "Tangled read API origin",
+			"branchPattern": "Branch naming pattern",
+			"connect": "Connect Tangled",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"loadError": "Could not load the Tangled connection.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomes": {
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"taskNotFound": "No task matches the branch name.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
+			},
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"repositoryDid": "Repository DID",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"retry": "Retry",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"webhookUrl": "Webhook URL",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
+		},
+		"teamsIntegration": {
+			"validation": {
+				"webhookInvalid": "Digite uma URL de webhook do Teams válida"
+			},
+			"toast": {
+				"saved": "Integração com o Teams salva com sucesso",
+				"saveError": "Falha ao salvar a integração com o Teams",
+				"enabled": "Notificações do Teams ativadas",
+				"disabled": "Notificações do Teams pausadas",
+				"updateError": "Falha ao atualizar a integração com o Teams",
+				"removed": "Integração com o Teams removida com sucesso",
+				"removeError": "Falha ao remover a integração com o Teams"
+			},
+			"webhookPlaceholder": "https://prod-00.westus.logic.azure.com/workflows/...",
+			"webhookHint": "No Teams, crie o fluxo “Enviar alertas de webhook para um canal” e cole a URL HTTP aqui.",
+			"connect": "Conectar Teams",
+			"update": "Atualizar Teams",
+			"card": {
+				"task": "Tarefa",
+				"project": "Projeto",
+				"status": "Status",
+				"priority": "Prioridade",
+				"by": "Por",
+				"openTask": "Abrir tarefa",
+				"unknown": "Desconhecido",
+				"none": "Nenhuma",
+				"deleted": "Excluída",
+				"someone": "alguém",
+				"taskCreatedTitle": "Nova tarefa criada",
+				"taskCreatedBody": "Uma nova tarefa foi adicionada: {{taskTitle}}",
+				"statusChangedTitle": "Status da tarefa alterado",
+				"statusChangedBody": "{{taskTitle}} mudou de {{oldStatus}} para {{newStatus}}.",
+				"priorityChangedTitle": "Prioridade da tarefa alterada",
+				"priorityChangedBody": "{{taskTitle}} mudou de {{oldPriority}} para {{newPriority}}.",
+				"titleChangedTitle": "Título da tarefa alterado",
+				"titleChangedBody": "Tarefa renomeada de {{oldTitle}} para {{newTitle}}.",
+				"descriptionChangedTitle": "Descrição da tarefa alterada",
+				"descriptionChangedBody": "A descrição da tarefa foi atualizada.",
+				"descriptionChangedBodyWithPreview": "A descrição da tarefa foi atualizada: {{preview}}",
+				"commentTitle": "Novo comentário na tarefa",
+				"deletedTitle": "Tarefa excluída",
+				"deletedBody": "{{taskTitle}} foi excluída.",
+				"movedTitle": "Tarefa movida",
+				"movedBody": "Movida de {{fromProject}} para {{toProject}}.",
+				"dueChangedTitle": "Data de vencimento alterada",
+				"dueChangedBody": "A data de vencimento de {{taskTitle}} mudou de {{oldDue}} para {{newDue}}.",
+				"assigneeChangedTitle": "Responsável alterado",
+				"assigneeChangedBody": "{{taskTitle}} foi atribuída a {{assignee}}.",
+				"unassignedTitle": "Tarefa sem responsável",
+				"unassignedBody": "{{taskTitle}} não tem mais responsável.",
+				"dueSoonTitle": "Tarefa vence em breve",
+				"dueSoonBody": "{{taskTitle}} vence em {{leadTime}}."
+			}
 		}
 	},
 	"navigation": {
@@ -2976,7 +3066,8 @@
 				"navigate": "Navegar",
 				"open": "Abrir",
 				"close": "Fechar"
-			}
+			},
+			"plugins": "Plug-ins"
 		},
 		"sidebar": {
 			"projects": "Projetos",
@@ -3219,7 +3310,7 @@
 		"newCount_many": "{{count}} novas",
 		"inbox": {
 			"back": "Caixa de entrada",
-			"earlier": "Anterior",
+			"earlier": "Mais antigas",
 			"emptyFilter": "Nada aqui",
 			"filters": {
 				"all": "Todos",
@@ -3352,9 +3443,23 @@
 			"importedBy": "Importado por {{name}}",
 			"commentedOnForge": "comentou no {{forge}}"
 		},
-		"movedFromOtherProject": "movei a tarefa de outro projeto para \"{{to}}\""
+		"movedFromOtherProject": "moveu a tarefa de outro projeto para \"{{to}}\""
 	},
 	"tasks": {
+		"dateFilter": {
+			"startDate": "Data de início",
+			"noDate": "Sem data",
+			"condition": "Condição de data",
+			"exact": "Data exata",
+			"range": "Intervalo de datas",
+			"before": "Antes de",
+			"after": "Depois de",
+			"apply": "Aplicar filtro de data",
+			"exactValue": "Em {{date}}",
+			"beforeValue": "Antes de {{date}}",
+			"afterValue": "Depois de {{date}}",
+			"rangeValue": "{{date}} – {{end}}"
+		},
 		"title": "Tarefas",
 		"status": {
 			"label": "Status",
@@ -3400,26 +3505,6 @@
 			"editor": {
 				"ariaLabel": "Editor de descrição da tarefa",
 				"placeholder": "Escreva uma descrição...",
-				"toolbar": {
-					"insert": "Inserir",
-					"undo": "Desfazer",
-					"redo": "Refazer",
-					"paragraph": "Texto padrão",
-					"heading": "Título",
-					"bold": "Negrito",
-					"italic": "Itálico",
-					"strike": "Tachado",
-					"underline": "Sublinhado",
-					"link": "Link",
-					"code": "Código",
-					"bulletList": "Lista",
-					"more": "Mais formatação",
-					"orderedList": "Lista numerada",
-					"taskList": "Lista de tarefas",
-					"blockquote": "Citação",
-					"codeBlock": "Bloco de código",
-					"table": "Tabela"
-				},
 				"previewImage": "Pré-visualizar imagem",
 				"autoDetect": "Detecção automática",
 				"copyCode": "Copiar código",
@@ -3523,7 +3608,27 @@
 				"saved": "Salvo",
 				"saving": "Salvando…",
 				"saveFailed": "Não foi possível salvar as alterações",
-				"retrySave": "Tentar novamente"
+				"retrySave": "Tentar novamente",
+				"toolbar": {
+					"insert": "Inserir",
+					"undo": "Desfazer",
+					"redo": "Refazer",
+					"paragraph": "Texto padrão",
+					"heading": "Título",
+					"bold": "Negrito",
+					"italic": "Itálico",
+					"strike": "Tachado",
+					"underline": "Sublinhado",
+					"link": "Link",
+					"code": "Código",
+					"bulletList": "Lista",
+					"more": "Mais formatação",
+					"orderedList": "Lista numerada",
+					"taskList": "Lista de tarefas",
+					"blockquote": "Citação",
+					"codeBlock": "Bloco de código",
+					"table": "Tabela"
+				}
 			}
 		},
 		"entity": {
@@ -3538,7 +3643,6 @@
 			"noTasksFound": "Nenhuma tarefa encontrada",
 			"openTask": "Abrir tarefa",
 			"removeRelation": "Remover relação",
-			"removeDependency": "Remover dependência",
 			"related": "Relacionado",
 			"blocks": "Bloqueia",
 			"selectTask": "Selecione uma tarefa para vincular",
@@ -3548,18 +3652,8 @@
 				"related": "relaciona-se a"
 			},
 			"blockedBy": "Bloqueada por",
-			"parentPlaceholder": "Definir tarefa principal…"
-		},
-		"blocked": {
-			"title": "Esta tarefa não pode ser concluída",
-			"description": "Conclua estas tarefas bloqueadoras primeiro.",
-			"openTask": "Abrir {{title}}",
-			"openCount_one": "Bloqueada por {{count}} tarefa em aberto",
-			"openCount_other": "Bloqueada por {{count}} tarefas em aberto",
-			"openCount_many": "Bloqueada por {{count}} tarefas em aberto",
-			"blocksCount_one": "Bloqueia {{count}} tarefa em aberto",
-			"blocksCount_other": "Bloqueia {{count}} tarefas em aberto",
-			"blocksCount_many": "Bloqueia {{count}} tarefas em aberto"
+			"parentPlaceholder": "Definir tarefa principal…",
+			"removeDependency": "Remover dependência"
 		},
 		"subtasks": {
 			"title": "Subtarefas",
@@ -3746,12 +3840,12 @@
 			"resizeStart": "Redimensionar data de início",
 			"resizeDue": "Redimensionar data de vencimento",
 			"taskAriaLabel": "{{title}}: abrir ou arrastar para mover",
-			"jumpToToday": "Ir para hoje",
-			"todayLine": "Hoje",
+			"jumpToToday": "Jump to today",
 			"previousPeriod": "Previous period",
 			"nextPeriod": "Next period",
 			"periodStart": "Timeline start date",
-			"showTaskDates": "Show task dates"
+			"showTaskDates": "Show task dates",
+			"todayLine": "Hoje"
 		},
 		"delete": {
 			"title": "Excluir tarefa?",
@@ -3774,16 +3868,16 @@
 		},
 		"listView": {
 			"addTask": "Adicionar tarefa",
-			"addTaskRow": "Adicionar uma tarefa",
-			"taskNamePlaceholder": "Escrever o nome da tarefa",
-			"assignThisTask": "Atribuir esta tarefa",
-			"setDueDate": "Definir data de vencimento",
 			"archiveAllTooltip": "Arquivar todas as tarefas concluídas",
 			"noTasks": "Nenhuma tarefa",
 			"collapseSubtasks": "Ocultar subtarefas de {{title}}",
 			"expandSubtasks": "Mostrar subtarefas de {{title}}",
 			"subtaskLevel": "Subtarefa, nível {{level}}",
-			"subtasksLoadError": "Não foi possível carregar as subtarefas, então as tarefas são exibidas sem a hierarquia."
+			"subtasksLoadError": "Não foi possível carregar as subtarefas, então as tarefas são exibidas sem a hierarquia.",
+			"addTaskRow": "Adicionar uma tarefa",
+			"taskNamePlaceholder": "Escrever o nome da tarefa",
+			"assignThisTask": "Atribuir esta tarefa",
+			"setDueDate": "Definir data de vencimento"
 		},
 		"kanban": {
 			"addTask": "Adicionar tarefa",
@@ -3879,6 +3973,8 @@
 			}
 		},
 		"calendar": {
+			"wrapTaskTitles": "Wrap task titles",
+			"showAllTasks": "Show all tasks per day",
 			"dayTasksAriaLabel": "Mostrar todas as tarefas de {{date}}",
 			"moreTasks": "+{{count}} mais",
 			"nextMonth": "Próximo mês",
@@ -3887,14 +3983,14 @@
 			"pageTitle": "{{name}} / Calendário",
 			"previousMonth": "Mês anterior",
 			"taskAriaLabel": "{{title}}, {{range}}: abrir tarefa",
-			"taskColor": "Cor da tarefa",
-			"taskColorColumn": "Coluna do fluxo",
-			"taskColorLabel": "Etiqueta",
-			"taskColorNone": "Sem cor",
 			"title": "Calendário",
 			"today": "Hoje",
 			"loadError": "Falha ao carregar as tarefas.",
-			"noTasksThisMonth": "Nada agendado neste mês"
+			"noTasksThisMonth": "Nada agendado neste mês",
+			"taskColor": "Cor da tarefa",
+			"taskColorColumn": "Coluna do fluxo",
+			"taskColorLabel": "Etiqueta",
+			"taskColorNone": "Sem cor"
 		},
 		"descriptionSearchLoading": "Searching full descriptions…",
 		"descriptionSearchError": "Description search failed. Results may be incomplete.",
@@ -3959,11 +4055,11 @@
 			"showOnCards": "Mostrar nos cartões",
 			"showOnRows": "Mostrar nas linhas",
 			"checklistProgress": "Progresso da checklist",
-			"dependencyBlocks": "Bloqueio de dependência",
 			"projectBackground": "Fundo do projeto",
 			"layout": "Layout",
 			"includeSubtasks": "Incluir subtarefas",
-			"useProjectDefault": "Usar o padrão do projeto"
+			"useProjectDefault": "Usar o padrão do projeto",
+			"dependencyBlocks": "Bloqueio de dependência"
 		},
 		"filterBar": {
 			"label": "Filtros ativos",
@@ -4011,20 +4107,6 @@
 			"beforeStart": "{{date}} é antes da data de início",
 			"afterDue": "{{date}} é depois do prazo"
 		},
-		"dateFilter": {
-			"startDate": "Data de início",
-			"noDate": "Sem data",
-			"condition": "Condição de data",
-			"exact": "Data exata",
-			"range": "Intervalo de datas",
-			"before": "Antes de",
-			"after": "Depois de",
-			"apply": "Aplicar filtro de data",
-			"exactValue": "Em {{date}}",
-			"beforeValue": "Antes de {{date}}",
-			"afterValue": "Depois de {{date}}",
-			"rangeValue": "{{date}} – {{end}}"
-		},
 		"timeTracking": {
 			"empty": "Nenhum tempo registrado ainda.",
 			"loadError": "Não foi possível carregar os registros de tempo.",
@@ -4039,6 +4121,17 @@
 			"durationSeconds": "{{seconds, number}}s",
 			"durationMinutes": "{{minutes, number}}min",
 			"durationHoursMinutes": "{{hours, number}}h {{minutes, number}}min"
+		},
+		"blocked": {
+			"title": "Esta tarefa não pode ser concluída",
+			"description": "Conclua estas tarefas bloqueadoras primeiro.",
+			"openTask": "Abrir {{title}}",
+			"openCount_one": "Bloqueada por {{count}} tarefa em aberto",
+			"openCount_other": "Bloqueada por {{count}} tarefas em aberto",
+			"openCount_many": "Bloqueada por {{count}} tarefas em aberto",
+			"blocksCount_one": "Bloqueia {{count}} tarefa em aberto",
+			"blocksCount_other": "Bloqueia {{count}} tarefas em aberto",
+			"blocksCount_many": "Bloqueia {{count}} tarefas em aberto"
 		}
 	},
 	"invitations": {
@@ -4333,11 +4426,11 @@
 		"boilerplateTitle": "Sobre o Kaneo",
 		"boilerplate": "Kaneo é uma plataforma de gerenciamento de projetos de código aberto criada por Andrej Acevski. Equipes podem organizar tarefas em visualizações de quadro e lista, atribuir trabalho, definir prioridades e datas de vencimento, e conectar com GitHub. Kaneo está disponível sob a licença MIT para self-hosting, ou como um serviço gerenciado através do Kaneo Cloud.",
 		"logosTitle": "Logos",
-		"darkLogo": "Marca dagua escura",
-		"darkLogoAlt": "Logo Kaneo escura em fundo claro",
+		"darkLogo": "Logotipo escuro",
+		"darkLogoAlt": "Logotipo escuro do Kaneo em fundo claro",
 		"darkLogoDetail": "SVG",
-		"lightLogo": "Marca dagua clara",
-		"lightLogoAlt": "Logo Kaneo clara em fundo escuro",
+		"lightLogo": "Logotipo claro",
+		"lightLogoAlt": "Logotipo claro do Kaneo em fundo escuro",
 		"lightLogoDetail": "SVG",
 		"icon": "Ícone do aplicativo",
 		"iconAlt": "Ícone do aplicativo Kaneo",
@@ -4350,7 +4443,7 @@
 		"darkScreenshotAlt": "Quadro Kaneo em tema escuro, com cartões de tarefas organizados por status",
 		"contactTitle": "Inquéritos de imprensa",
 		"contactBody": "Contate a equipe do Kaneo para perguntas sobre o produto, entrevistas ou materiais adicionais.",
-		"usageContrast": "Escolha a marca dagua clara para fundo escuro e a marca dagua escura para fundo claro.",
+		"usageContrast": "Use o logotipo claro em fundos escuros e o logotipo escuro em fundos claros.",
 		"usageProportions": "Mantenha as proporções e cores originais, sem esticar ou adicionar efeitos.",
 		"usageSpace": "Deixe espaço suficiente ao redor do logo para mantê-lo claro e legível.",
 		"darkListScreenshot": "Lista (escuro)",
@@ -4358,13 +4451,13 @@
 		"darkTaskScreenshot": "Detalhes da tarefa (escuro)",
 		"darkTaskScreenshotAlt": "Detalhes da tarefa Kaneo em tema escuro, com uma descrição, checklist, comentário da equipe e propriedades da tarefa",
 		"darkTimelineScreenshot": "Linha do tempo (escuro)",
-		"darkTimelineScreenshotAlt": "Linha do tempo Kaneo em tema escuro, mostrando tarefas agendadas e seus durations",
+		"darkTimelineScreenshotAlt": "Linha do tempo de Gantt do Kaneo no tema escuro, com as tarefas agendadas e suas durações",
 		"lightListScreenshot": "Lista (claro)",
 		"lightListScreenshotAlt": "Lista de tarefas Kaneo em tema claro, agrupada por status com atribuições, prioridades, etiquetas e datas de vencimento",
 		"lightTaskScreenshot": "Detalhes da tarefa (claro)",
 		"lightTaskScreenshotAlt": "Detalhes da tarefa Kaneo em tema claro, com uma descrição, checklist, comentário da equipe e propriedades da tarefa",
 		"lightTimelineScreenshot": "Linha do tempo (claro)",
-		"lightTimelineScreenshotAlt": "Linha do tempo Kaneo em tema claro, mostrando tarefas agendadas e seus durations"
+		"lightTimelineScreenshotAlt": "Linha do tempo de Gantt do Kaneo no tema claro, com as tarefas agendadas e suas durações"
 	},
 	"landing": {
 		"sponsors": {
@@ -4517,9 +4610,9 @@
 				"link": "Leia o guia MCP"
 			},
 			"mobile": {
-				"answer": "Sim. O Kaneo está na App Store para iPhone e iPad, e o Android chega em breve. O aplicativo é gratuito para contas do Kaneo Cloud. Conectá-lo a um servidor auto-hospedado é uma compra única de US$ 9,99 por pessoa e, como o restante do Kaneo, o aplicativo é de código aberto.",
-				"link": "Baixar na App Store",
-				"question": "Existe um aplicativo móvel?"
+				"answer": "Yes. Kaneo is on the App Store for iPhone and iPad, and Android is coming soon. The app is free for Kaneo Cloud accounts. Connecting it to a self-hosted server is a one-time $9.99 unlock per person, and like the rest of Kaneo, the app is open source.",
+				"link": "Download on the App Store",
+				"question": "Is there a mobile app?"
 			}
 		},
 		"comparison": {
@@ -4531,7 +4624,7 @@
 			"summary": "O que a auto-hospedagem envolve, com links para a configuração do Docker Compose mantida e as etapas de instalação.",
 			"answer": "Para self-hostar o Kaneo, execute a aplicação e o PostgreSQL com Docker Compose, configure sua URL pública e segredos, e coloque um proxy reverso TLS na frente. O guia de instalação especifica pelo menos 2 GB de RAM e 10 GB de espaço em disco. Planeje para atualizações contínuas, backups de banco de dados e armazenamento para arquivos enviados.",
 			"requirements": "O mínimo documentado é de 2 GB de RAM e 10 GB de espaço em disco, com Docker 20.10 ou mais recente e Docker Compose V2. Permita mais capacidade para seu trabalho, crescimento do banco de dados e arquivos enviados.",
-			"compose": "Utilize o arquivo `compose.yml` disponibilizado no guia do Docker Compose. Ele define o PostgreSQL, um volume de banco de dados persistente, a aplicação Kaneo e verificações de integridade (*health checks*). Configure o arquivo de variáveis ​​de ambiente antes de iniciar os serviços; para ambientes de produção, fixe uma versão específica da imagem, garantindo que as atualizações sejam realizadas de forma deliberada.",
+			"compose": "Use o arquivo compose.yml mantido no guia do Docker Compose. Ele define o PostgreSQL, um volume persistente para o banco de dados, o aplicativo Kaneo e as verificações de integridade. Configure o arquivo de variáveis de ambiente antes de iniciar os serviços. Em produção, fixe uma versão da imagem para controlar quando atualizar.",
 			"backups": "Faça backup tanto do PostgreSQL quanto de qualquer armazenamento de objetos utilizado para uploads. Defina uma periodicidade com base na quantidade de trabalho que sua equipe pode se dar ao luxo de perder, armazene as cópias fora do servidor da aplicação e teste a restauração antes de precisar efetivamente utilizá-las.",
 			"worth": "A auto-hospedagem faz sentido quando você precisa controlar a infraestrutura e os dados, e alguém pode ser responsável pela manutenção. Inclua capacidade de servidor, armazenamento, backups e esse tempo de manutenção ao comparar custos com um serviço gerenciado.",
 			"minimum": "O guia de instalação especifica Docker 20.10 ou mais recente, Docker Compose V2, pelo menos 2 GB de RAM e 10 GB de espaço em disco. A configuração do Compose inclui o PostgreSQL. Redis é opcional para uma única instância de API.",
@@ -4595,19 +4688,19 @@
 				"photoUpdated": "Foto atualizada"
 			},
 			"deleteAccount": {
-				"confirm": "Excluir conta",
-				"confirmLabel": "Digite {{email}} para confirmar",
-				"description": "Exclui permanentemente sua conta e os dados dela.",
-				"modalDescription": "Isso exclui sua conta permanentemente e não pode ser desfeito. Espaços de trabalho dos quais só você participa são excluídos junto. Nos demais, suas tarefas permanecem e ficam sem responsável, e seus comentários são removidos.",
-				"modalTitle": "Excluir sua conta?",
-				"noPassword": "Esta conta não tem senha. Deixe o campo vazio.",
-				"password": "Senha",
-				"passwordHint": "Deixe em branco se você entra sem senha.",
-				"sectionTitle": "Zona de perigo",
-				"sessionTooOld": "Para sua segurança, informe sua senha ou saia e entre de novo antes de excluir a conta.",
-				"success": "Sua conta foi excluída",
-				"title": "Excluir conta",
-				"wrongPassword": "Essa senha não está correta."
+				"confirm": "Delete account",
+				"confirmLabel": "Type {{email}} to confirm",
+				"description": "Permanently delete your account and its data.",
+				"modalDescription": "This permanently deletes your account and cannot be undone. Workspaces only you belong to are deleted with it. Elsewhere, your tasks stay and become unassigned, and your comments are removed.",
+				"modalTitle": "Delete your account?",
+				"noPassword": "This account has no password. Leave the field empty.",
+				"password": "Password",
+				"passwordHint": "Leave empty if you sign in without a password.",
+				"sectionTitle": "Danger zone",
+				"sessionTooOld": "For your security, enter your password, or sign out and sign in again before deleting your account.",
+				"success": "Your account was deleted",
+				"title": "Delete account",
+				"wrongPassword": "That password is not correct."
 			}
 		},
 		"activity": {
@@ -4700,13 +4793,13 @@
 			"link": "Link",
 			"list": "Lista",
 			"placeholder": "Adicione uma descrição… Você pode usar Markdown.",
-			"applyLink": "Aplicar",
+			"applyLink": "Apply",
 			"checklist": "Checklist",
 			"linkUrl": "URL",
-			"numberedList": "Lista numerada",
-			"quote": "Citação",
-			"removeLink": "Remover link",
-			"hideKeyboard": "Ocultar teclado"
+			"numberedList": "Numbered list",
+			"quote": "Quote",
+			"removeLink": "Remove link",
+			"hideKeyboard": "Hide keyboard"
 		},
 		"errors": {
 			"apiKeyRejected": "Essa chave de API foi rejeitada.",
@@ -5170,13 +5263,13 @@
 			"togglePassword": "Alternar visibilidade da senha",
 			"useApiKey": "Usar uma chave de API",
 			"unlock": {
-				"buy": "Desbloquear por {{price}}",
-				"buyNoPrice": "Desbloquear",
-				"message": "Entrar no Kaneo Cloud está sempre incluído. Conectar o aplicativo a um servidor auto-hospedado é uma compra única que apoia o desenvolvimento do Kaneo.",
-				"nothingToRestore": "Nenhuma compra anterior foi encontrada para esta conta da loja.",
-				"restore": "Restaurar compra",
-				"title": "Conecte seu próprio servidor",
-				"unavailable": "As compras não estão disponíveis agora. Tente de novo mais tarde."
+				"buy": "Unlock for {{price}}",
+				"buyNoPrice": "Unlock",
+				"message": "Signing in to Kaneo Cloud is always included. Connecting the app to a self-hosted server is a one-time purchase that supports Kaneo's development.",
+				"nothingToRestore": "No earlier purchase was found for this store account.",
+				"restore": "Restore purchase",
+				"title": "Connect your own server",
+				"unavailable": "Purchases aren't available right now. Try again later."
 			}
 		},
 		"taskDetail": {
@@ -5203,7 +5296,8 @@
 				"synced": "Sincronizado",
 				"title": "Links",
 				"titleLabel": "Título",
-				"url": "URL"
+				"url": "URL",
+				"openFailed": "Couldn’t open this link."
 			},
 			"menu": {
 				"delete": "Excluir tarefa",

@@ -22,7 +22,7 @@ import { generateLink } from "@/lib/generate-link";
 import { useShortcut } from "@/lib/shortcuts/use-shortcut";
 import { getTaskPath } from "@/lib/task-link";
 import { toast } from "@/lib/toast";
-import useProjectStore from "@/store/project";
+import { useCachedProject } from "@/hooks/queries/task/use-cached-project";
 import type { ProjectWithTasks } from "@/types/project";
 import type Task from "@/types/task";
 import type { TaskSelectionStore } from "./task-selection";
@@ -39,6 +39,7 @@ export function useTaskActionShortcuts(selection: TaskSelectionStore) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const project = useCachedProject();
   const { data: workspace } = useActiveWorkspace();
   const operations = useBulkOperations();
   const { canUpdateTasks, canAssignTasks, canDeleteTasks, canUpdateLabels } =
@@ -94,9 +95,7 @@ export function useTaskActionShortcuts(selection: TaskSelectionStore) {
 
   const withFocusedTask = (act: (task: Task) => void) => {
     const taskId = selection.getState().focusedTaskId;
-    const task = taskId
-      ? findTask(useProjectStore.getState().project, taskId)
-      : undefined;
+    const task = taskId ? findTask(project, taskId) : undefined;
     if (task) act(task);
   };
 
@@ -142,7 +141,7 @@ export function useTaskActionShortcuts(selection: TaskSelectionStore) {
     "copyTaskId",
     () =>
       withFocusedTask((task) => {
-        const slug = useProjectStore.getState().project?.slug;
+        const slug = project?.slug;
         if (!slug || !task.number) return;
         void copy(
           `${slug}-${task.number}`,
@@ -165,7 +164,6 @@ export function useTaskActionShortcuts(selection: TaskSelectionStore) {
     "copyTaskUrl",
     () =>
       withFocusedTask((task) => {
-        const project = useProjectStore.getState().project;
         if (!project) return;
         const path = getTaskPath({
           workspaceId: project.workspaceId,

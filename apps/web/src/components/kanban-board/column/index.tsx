@@ -10,9 +10,10 @@ import { ColumnHeader } from "./column-header";
 import { ColumnSortHint } from "./column-sort-hint";
 
 type ColumnProps = {
-  column: ProjectWithTasks["columns"][number];
   projectId: string;
   workspaceId: string;
+  archiveTasks: ProjectWithTasks["columns"][number]["tasks"];
+  column: ProjectWithTasks["columns"][number];
   activeTaskId: string | null;
   sortHint?: string;
   disableDragDrop?: boolean;
@@ -66,9 +67,10 @@ export const columnVariants = cva(
 );
 
 function Column({
-  column,
   projectId,
   workspaceId,
+  column,
+  archiveTasks,
   activeTaskId,
   sortHint,
   disableDragDrop = false,
@@ -98,7 +100,9 @@ function Column({
     >
       <div className="shrink-0 pt-1 pr-2 pl-3">
         <ColumnHeader
+          projectId={projectId}
           column={column}
+          archiveTasks={archiveTasks}
           disableCollectionActions={disableCollectionActions}
         />
       </div>

@@ -8,6 +8,7 @@ import { MattermostIcon } from "@/components/icons/mattermost-icon";
 import { SlackIcon } from "@/components/icons/slack-icon";
 import { TeamsIcon } from "@/components/icons/teams-icon";
 import { TelegramIcon } from "@/components/icons/telegram-icon";
+import { TangledIcon } from "@/components/icons/tangled-icon";
 import { DiscordIntegrationSettings } from "@/components/project/discord-integration-settings";
 import { GenericWebhookIntegrationSettings } from "@/components/project/generic-webhook-integration-settings";
 import { GiteaIntegrationSettings } from "@/components/project/gitea-integration/gitea-integration-settings";
@@ -17,11 +18,13 @@ import { MattermostIntegrationSettings } from "@/components/project/mattermost-i
 import { SlackIntegrationSettings } from "@/components/project/slack-integration-settings";
 import { TeamsIntegrationSettings } from "@/components/project/teams-integration-settings";
 import { TelegramIntegrationSettings } from "@/components/project/telegram-integration-settings";
+import { TangledIntegrationSettings } from "@/components/project/tangled-integration/tangled-integration-settings";
 
 export type IntegrationId =
   | "github"
   | "gitea"
   | "gitlab"
+  | "tangled"
   | "slack"
   | "teams"
   | "discord"
@@ -40,6 +43,15 @@ export type IntegrationDefinition = {
 };
 
 export const INTEGRATIONS: IntegrationDefinition[] = [
+  {
+    id: "tangled",
+    category: "code",
+    name: "Tangled",
+    descriptionKey: "settings:projectIntegrations.tangledSectionSubtitle",
+    icon: TangledIcon,
+    iconClassName: "text-foreground",
+    Settings: TangledIntegrationSettings,
+  },
   {
     id: "github",
     category: "code",

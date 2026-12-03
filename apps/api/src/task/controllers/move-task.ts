@@ -8,6 +8,7 @@ import {
   externalLinkTable,
   integrationTable,
   projectTable,
+  tangledTaskOwnershipTable,
   taskTable,
 } from "../../database/schema";
 import { publishEvent } from "../../events";
@@ -225,6 +226,10 @@ async function moveTask({
       );
 
     await tx
+      .delete(tangledTaskOwnershipTable)
+      .where(eq(tangledTaskOwnershipTable.taskId, taskId));
+
+    await tx
       .update(assetTable)
       .set({ projectId: destinationProjectId })
       .where(eq(assetTable.taskId, taskId));
@@ -235,6 +240,7 @@ async function moveTask({
   await publishEvent("task.moved", {
     taskId,
     type: "moved",
+    workspaceId: sourceProject.workspaceId,
     userId: currentUserId,
     fromProjectId: sourceProject.id,
     fromProjectName: sourceProject.name,

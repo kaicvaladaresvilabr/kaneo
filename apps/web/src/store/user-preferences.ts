@@ -1,5 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import type { PluginLayoutId } from "@/lib/plugins/plugin-layout-id";
+import { migratePreferences, PREFERENCES_VERSION } from "./migrate-preferences";
 
 export const WEEK_START_DAYS = [0, 1, 6] as const;
 export type WeekStartDay = (typeof WEEK_START_DAYS)[number];
@@ -17,7 +19,7 @@ export function isCalendarTaskColor(
   return CALENDAR_TASK_COLORS.some((source) => source === value);
 }
 
-export type TaskLayout = "board" | "list" | "calendar" | "gantt";
+export type TaskLayout = "board" | "list" | "calendar" | PluginLayoutId;
 
 export type PriorityIconStyle = "marks" | "classic";
 
@@ -71,6 +73,10 @@ type UserPreferencesStore = {
 
   weekStartsOn: WeekStartDay;
   setWeekStartsOn: (weekStartsOn: WeekStartDay) => void;
+  calendarWrapTaskTitles: boolean;
+  setCalendarWrapTaskTitles: (enabled: boolean) => void;
+  calendarShowAllTasks: boolean;
+  setCalendarShowAllTasks: (enabled: boolean) => void;
 
   calendarTaskColor: CalendarTaskColor;
   setCalendarTaskColor: (calendarTaskColor: CalendarTaskColor) => void;
@@ -174,6 +180,12 @@ export const useUserPreferencesStore = create<UserPreferencesStore>()(
 
       weekStartsOn: 0,
       setWeekStartsOn: (weekStartsOn) => set({ weekStartsOn }),
+      calendarWrapTaskTitles: false,
+      setCalendarWrapTaskTitles: (enabled) =>
+        set({ calendarWrapTaskTitles: enabled }),
+      calendarShowAllTasks: false,
+      setCalendarShowAllTasks: (enabled) =>
+        set({ calendarShowAllTasks: enabled }),
 
       calendarTaskColor: "column",
       setCalendarTaskColor: (calendarTaskColor) => set({ calendarTaskColor }),
@@ -184,6 +196,9 @@ export const useUserPreferencesStore = create<UserPreferencesStore>()(
     {
       name: "user-preferences",
       storage: createJSONStorage(() => localStorage),
+      version: PREFERENCES_VERSION,
+      migrate: (persisted, version) =>
+        migratePreferences(persisted, version) as UserPreferencesStore,
       onRehydrateStorage: () => (state) => {
         if (state && !isWeekStartDay(state.weekStartsOn)) {
           state.setWeekStartsOn(0);
